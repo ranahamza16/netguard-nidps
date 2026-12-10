@@ -27,6 +27,7 @@ def test_cmd_run_teardown_and_closes_db_on_sigterm(monkeypatch, cfg, tmp_path) -
     db_file = tmp_path / "run.db"
     cfg.db_url = f"sqlite:///{db_file}"
     cfg.interfaces = []
+    monkeypatch.setenv("NETGUARD_DB_URL", cfg.db_url)
 
     torn_down: list[bool] = []
 

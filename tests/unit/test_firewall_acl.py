@@ -10,7 +10,8 @@ from netguard.respond.responder import Responder
 def test_iptables_backend_prepends_wait_flag_and_checks_returncode(monkeypatch) -> None:
     calls: list[list[str]] = []
 
-    def fake_run(cmd, capture_output, text):
+    def fake_run(cmd, capture_output, text, timeout=None):
+        assert timeout == 5.0
         calls.append(cmd)
         rc = 0 if "-S" not in cmd else 1
         return types.SimpleNamespace(returncode=rc, stderr="rule missing\n")
